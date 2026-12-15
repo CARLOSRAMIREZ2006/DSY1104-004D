@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
 :root {
     --primary: #0f172a;
     --primary-light: #1e293b;
@@ -996,3 +998,84 @@ body.dark-mode .combo-list li.vacio { color: #94a3b8; }
 body.dark-mode .pay-result h2, body.dark-mode .pay-result-row strong { color: #f8fafc; }
 body.dark-mode .pay-result-msg, body.dark-mode .pay-result-row span, body.dark-mode .pay-result-mail { color: #cbd5e1; }
 @media (max-width: 480px) { .pay-result { padding: 1.6rem 1.1rem 1.2rem; } }
+
+
+/* ===================================================================
+   TIPOGRAFÍA Y ANIMACIONES (EFT): se agregan al final del archivo
+   =================================================================== */
+body, button, input, select, textarea {
+    font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif !important;
+}
+h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif !important; letter-spacing: -0.01em; }
+
+@keyframes entrada-suave {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: none; }
+}
+@keyframes tarjeta-aparece {
+    0%   { opacity: 0; transform: translateY(22px) scale(0.94); filter: blur(4px); }
+    60%  { opacity: 1; filter: blur(0); }
+    100% { opacity: 1; transform: none; }
+}
+@keyframes desliz-izquierda {
+    from { opacity: 0; transform: translateX(-24px); }
+    to   { opacity: 1; transform: none; }
+}
+@keyframes insignia-pop {
+    0%   { transform: scale(0); }
+    70%  { transform: scale(1.18); }
+    100% { transform: scale(1); }
+}
+@keyframes pulso-carrito {
+    0%, 100% { transform: scale(1); }
+    40%      { transform: scale(1.12); }
+    70%      { transform: scale(0.97); }
+}
+
+/* Al entrar a una categoría o buscar: las tarjetas aparecen en cascada */
+.products-grid .card { animation: tarjeta-aparece 0.6s cubic-bezier(.22,.61,.36,1) backwards; }
+.products-grid .card:nth-child(2)  { animation-delay: 0.06s; }
+.products-grid .card:nth-child(3)  { animation-delay: 0.12s; }
+.products-grid .card:nth-child(4)  { animation-delay: 0.18s; }
+.products-grid .card:nth-child(5)  { animation-delay: 0.24s; }
+.products-grid .card:nth-child(6)  { animation-delay: 0.30s; }
+.products-grid .card:nth-child(7)  { animation-delay: 0.36s; }
+.products-grid .card:nth-child(8)  { animation-delay: 0.42s; }
+.products-grid .card:nth-child(9)  { animation-delay: 0.48s; }
+.products-grid .card:nth-child(10) { animation-delay: 0.54s; }
+.products-grid .card:nth-child(n+11) { animation-delay: 0.60s; }
+
+/* Encabezado de la sección y área principal al cambiar de categoría */
+.section-header { animation: desliz-izquierda 0.5s cubic-bezier(.22,.61,.36,1) backwards; }
+.main-content   { animation: entrada-suave 0.45s ease backwards; }
+
+/* Tarjetas: elevación, sombra y zoom suave de la imagen al pasar el cursor */
+.card { transition: transform 0.3s cubic-bezier(.22,.61,.36,1), box-shadow 0.3s ease; }
+.card:hover { transform: translateY(-6px); box-shadow: 0 16px 30px rgba(15, 23, 42, 0.16); }
+.card-image { overflow: hidden; }
+.card-image img { transition: transform 0.5s cubic-bezier(.22,.61,.36,1); }
+.card:hover .card-image img { transform: scale(1.07); }
+
+/* Insignias (ej. "Nuevo", stock bajo) aparecen con un pequeño rebote */
+.card-badge { animation: insignia-pop 0.5s cubic-bezier(.34,1.56,.64,1) backwards; animation-delay: 0.3s; }
+
+/* Botones: respuesta al pasar el cursor y al presionar */
+.btn, .btn-add-cart, .btn-filter {
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease;
+}
+.btn:hover, .btn-add-cart:hover, .btn-filter:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(15, 23, 42, 0.15); }
+.btn:active, .btn-add-cart:active, .btn-filter:active { transform: scale(0.97); }
+
+/* Menú lateral: los enlaces se desplazan al pasar el cursor */
+.sidebar-link, .submenu li a { transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease; }
+.sidebar-link:hover, .submenu li a:hover { transform: translateX(5px); }
+
+/* Carrito: pulso al cambiar el número de productos */
+.cart-trigger-btn { transition: transform 0.15s ease; }
+.cart-trigger-btn:active { transform: scale(0.95); }
+.cart-badge.pulso { animation: pulso-carrito 0.5s ease; }
+
+/* Accesibilidad: quien tiene activado "reducir movimiento" no ve animaciones */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
