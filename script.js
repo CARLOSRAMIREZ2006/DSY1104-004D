@@ -2435,6 +2435,36 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Mantiene el diseño y los filtros; precio, stock, nombre e imagen vienen de la base de datos
+    // Categoría del menú según el catálogo oficial. La descripción viene de la base:
+    // "Categoría: X | Subcategoría: Y | Marca: Z."  Si no encaja en el menú, devuelve null
+    // (el producto aparece en "Todo el catálogo" y no en una categoría equivocada).
+    function slugMenu(descripcion) {
+        const m = /Categor[ií]a:\s*(.*?)\s*\|\s*Subcategor[ií]a:\s*(.*?)\s*\|\s*Marca:\s*(.*?)\.?$/.exec(descripcion || '');
+        if (!m) return null;
+        const norm = (x) => (x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        const cat = norm(m[1]), sub = norm(m[2]), marca = norm(m[3]);
+        const marcasMadera = ['butterfly', 'stiga', 'donic', 'dhs', 'xiom', 'yasaka', 'joola', 'nittaku'];
+        const marcasGoma = ['yasaka', 'tibhar', 'joola', 'dhs'];
+        switch (cat) {
+            case 'maderas': return marcasMadera.includes(marca) ? 'maderos-' + marca : null;
+            case 'gomas':   return 'gomas-' + (marcasGoma.includes(marca) ? marca : 'otros');
+            case 'mesas':
+                if (sub.startsWith('competicion')) return 'mesas-competicion';
+                if (sub.startsWith('exterior')) return 'mesas-exterior';
+                if (sub.startsWith('interior')) return 'mesas-entrenamiento';
+                return null;
+            case 'pelotas':   return 'accesorios-pelotas';
+            case 'vestuario': return 'accesorios-cintas';
+            case 'accesorios':
+                if (sub === 'fundas') return 'accesorios-fundas';
+                if (sub === 'redes') return 'accesorios-cintas';
+                if (sub === 'pegamentos') return 'pegamentos-agua';
+                if (sub === 'limpiadores') return 'limpiadores-spray';
+                return null;
+            default: return null;
+        }
+    }
+
     async function cargarCatalogoDesdeApi() {
         try {
             const lista = await apiFetch('/productos');
@@ -2444,7 +2474,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 .map(p => {
                     const a = porCodigo.get(p.id);
                     return Object.assign({}, p, {
-                        dbId: a.id, name: a.nombre, price: a.precio, stock: a.stock, img: a.imagen || p.img
+                        dbId: a.id, name: a.nombre, price: a.precio, stock: a.stock, img: a.imagen || p.img, category: slugMenu(a.descripcion)
                     });
                 });
         } catch (e) {
