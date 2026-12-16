@@ -1116,3 +1116,60 @@ footer{background:#14213a;color:white}footer a{color:#bedbff}
 .sidebar button.sidebar-link:is(:hover,.active){background:#364761}
 .sidebar .category-header{color:#7dd3fc}
 dialog.ficha{margin:0 auto}
+
+/* Portada original y acceso sobre la mesa */
+.welcome-screen .navbar{position:static;padding:1.3rem 4vw;border-bottom:1px solid #ffffff1c}
+.welcome-screen .header-right .btn{padding:.75rem 1.15rem}
+.welcome-hero-inner{max-width:1640px;grid-template-columns:minmax(0, .82fr) minmax(0,1.38fr);gap:4vw}
+.welcome-title{font-size:clamp(2.8rem,4.9vw,5rem);letter-spacing:-.04em;line-height:1.04}
+.welcome-hero{padding:4vw 5vw}
+.welcome-table{filter:drop-shadow(0 18px 38px #0003)}
+#panel-inicio{position:fixed;margin:auto;border:0;border-radius:18px;padding:0;width:min(420px,93vw);max-height:92dvh;color:#14233b}
+#panel-inicio::backdrop{background:#08112499;backdrop-filter:blur(7px)}
+#panel-inicio .acceso{margin:0;max-width:100%!important;padding:34px}
+#panel-inicio .btn-close{position:absolute;top:18px;right:18px;z-index:2}
+.sidebar .category-header{padding:14px 10px;color:#7dd3fc;font-weight:700}
+.sidebar .category-header[aria-expanded=true]{background:#31425c;color:white}
+.volver-catalogo{color:#12345b;margin:.6rem 0}
+.vitrina .btn-view-detail{color:#344860;border-color:#c9d4de}
+@media(max-width:900px){
+ .welcome-hero{align-items:center;padding:2rem 6vw}
+ .welcome-hero-inner{grid-template-columns:1fr;gap:1.8rem}
+ .welcome-title{font-size:clamp(2.05rem,7vw,3.2rem)}
+ .welcome-lead{font-size:1rem;margin:.85rem 0 0}
+ .welcome-table-wrap{max-width:600px;margin:auto}
+}
+@media(max-width:600px){
+ .welcome-screen .navbar{justify-content:center;gap:14px;padding:16px}
+ .welcome-screen .header-right .btn{font-size:.9rem;padding:.65rem .9rem}
+ .welcome-screen .logo-text h1{margin:0}
+ .vitrina .sidebar{max-height:295px}
+}
+
+/* El fondo lateral acompaña toda la cuadrícula. */
+.vitrina .lateral-prospin{
+  align-self:stretch;flex:0 0 290px;min-width:0;color:#fff;
+  background:var(--primary-light);min-height:calc(100dvh - 82px);
+}
+.lateral-contenido{position:sticky;top:84px;max-height:calc(100dvh - 84px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#64748b transparent}
+.vitrina .lateral-prospin .sidebar{width:100%;padding:22px 16px 8px;max-height:none;overflow:visible}
+.lateral-prospin .sidebar-menu{margin-bottom:0;padding-left:0}
+.lateral-prospin .category-header{padding:12px 10px}
+.datos-empresa{margin:14px 16px 0;padding:20px 0 24px;border-top:1px solid #46546a}
+.datos-empresa h2{font-size:1.04rem;font-weight:700;color:#fff;margin:0 0 13px}
+.datos-empresa p,.datos-empresa a{display:flex;align-items:baseline;gap:10px;color:#e2e8f0;font-size:.875rem;line-height:1.5;margin:0 0 10px;overflow-wrap:anywhere}
+.datos-empresa i{color:#7dd3fc;width:17px;flex:none;text-align:center}
+.datos-empresa a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#70839b}
+.datos-empresa a:hover,.datos-empresa strong{color:#7dd3fc}
+.datos-empresa .envios-prospin{margin:15px 0 0}
+.datos-empresa strong{white-space:nowrap}
+@media(max-width:1000px){.lateral-contenido{top:110px;max-height:calc(100dvh - 110px)}}
+@media(max-width:760px){
+ .vitrina .lateral-prospin{flex:auto;width:100%;min-height:0}
+ .lateral-contenido{position:static;max-height:none;overflow:visible}
+ .vitrina .lateral-prospin .sidebar{padding:14px 16px 0}
+ .lateral-prospin .category-header{padding:9px 10px}
+ .datos-empresa{margin-top:8px;padding:12px 0}
+ .datos-empresa h2,.datos-empresa p,.datos-empresa a{margin-bottom:5px}
+ .datos-empresa .envios-prospin{margin-top:6px}
+}

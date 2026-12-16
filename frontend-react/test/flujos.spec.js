@@ -1,5 +1,14 @@
 // jsdom no incluye MessageChannel, necesario para act asíncrono de React.
-if(!globalThis.MessageChannel)globalThis.MessageChannel=class{constructor(){this.port1={};this.port2={postMessage:data=>setTimeout(()=>this.port1.onmessage({data}),0)}}};
+if (!globalThis.MessageChannel)
+  globalThis.MessageChannel = class {
+    constructor() {
+      this.port1 = {};
+      this.port2 = {
+        postMessage: (data) =>
+          setTimeout(() => this.port1.onmessage({ data }), 0),
+      };
+    }
+  };
 import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";
 import App from "../src/App.jsx";
@@ -82,6 +91,7 @@ describe("Flujos de la tienda", () => {
   });
   it("inicia sesión y la elimina al salir", async () => {
     await ver(null);
+    await click(boton("Iniciar sesión"));
     await campo(buscar("#email"), "test@example.org");
     await campo(buscar("#password"), "ClaveDemo1");
     await click(boton("Entrar"));
@@ -91,6 +101,7 @@ describe("Flujos de la tienda", () => {
   });
   it("crea cuenta y después solicita token", async () => {
     await ver(null);
+    await click(boton("Iniciar sesión"));
     await click(boton("Crear cuenta"));
     await campo(buscar("[autocomplete=name]"), "Prueba");
     await campo(buscar("#email"), "test@example.org");
@@ -176,12 +187,34 @@ describe("Flujos de la tienda", () => {
     expect(JSON.parse(peticiones[0][1].body).despacho.comuna).toBe("Santiago");
     expect(peticiones[0][1].headers.Authorization).toBe("Bearer abc");
   });
-  it("una sesión inválida vuelve al login", async () => {
+  it("abre la portada con la mesa y dos acciones", async () => {
+    await ver(null);
+    expect(buscar("#welcomeTable")).toBeTruthy();
+    expect(div.querySelectorAll("button").length).toBe(2);
+    expect(buscar("#email")).toBeNull();
+    await click(boton("Nosotros"));
+    expect(buscar("dialog").textContent).toContain("Santiago");
+    await click(buscar(".btn-close"));
+    expect(buscar("dialog")).toBeNull();
+  });
+  it("despliega solo una categoría y permite cerrarla", async () => {
+    await ver();
+    expect(boton("Tienda")).toBeUndefined();
+    expect(boton("Butterfly")).toBeUndefined();
+    await click(buscar(".category-header"));
+    expect(boton("Butterfly")).toBeTruthy();
+    await click(boton("Gomas"));
+    expect(boton("Butterfly")).toBeUndefined();
+    expect(boton("Tibhar")).toBeTruthy();
+    await click(boton("Gomas"));
+    expect(boton("Tibhar")).toBeUndefined();
+  });
+  it("una sesión inválida vuelve a la portada", async () => {
     await ver();
     window.fetch = async () => ({ ok: false, status: 401 });
     await act(async () => {
       await expectAsync(solicitar("boletas", "invalido")).toBeRejected();
     });
-    expect(buscar("#email")).toBeTruthy();
+    expect(buscar("#welcomeTable")).toBeTruthy();
   });
 });

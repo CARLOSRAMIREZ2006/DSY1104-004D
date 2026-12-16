@@ -155,7 +155,7 @@ export default function App() {
 
   if (!sesion) {
     return (
-      <Login
+      <Portada
         onEntrar={(datos) => {
           sessionStorage.setItem("prospin_sesion", JSON.stringify(datos));
           setSesion(datos);
@@ -188,12 +188,6 @@ export default function App() {
               Administración
             </button>
           )}
-          <button
-            className="btn btn-outline"
-            onClick={() => setVista("catalogo")}
-          >
-            <i aria-hidden="true" className="fa-solid fa-store"></i> Tienda
-          </button>
           {puedeComprar && (
             <button
               aria-label="Carrito"
@@ -219,6 +213,14 @@ export default function App() {
           </button>
         </nav>
       </header>
+      {vista !== "catalogo" && (
+        <button
+          className="btn volver-catalogo"
+          onClick={() => setVista("catalogo")}
+        >
+          ← Volver al catálogo
+        </button>
+      )}
 
       {resultado && (
         <ResultadoPago
@@ -411,8 +413,185 @@ export default function App() {
   );
 }
 
-export function Menu({ slug, setSlug }) {
+function Portada({ onEntrar }) {
+  const [panel, abrir] = useState(null);
+  useEffect(() => {
+    if (!panel) return;
+    const modal = document.getElementById("panel-inicio");
+    if (modal.showModal) modal.showModal();
+    else modal.setAttribute("open", "");
+    return () => modal.close?.();
+  }, [panel]);
   return (
+    <div className="welcome-screen">
+      <header className="navbar">
+        <div className="logo-container">
+          <span className="logo-icon">
+            <i
+              aria-hidden="true"
+              className="fa-solid fa-table-tennis-paddle-ball"
+            />
+          </span>
+          <div className="logo-text">
+            <h1>ProSpin</h1>
+            <p>Equipamiento Profesional</p>
+          </div>
+        </div>
+        <nav className="header-right">
+          <button className="btn btn-outline" onClick={() => abrir("nosotros")}>
+            <i className="fa-solid fa-circle-info" aria-hidden="true" />{" "}
+            Nosotros
+          </button>
+          <button className="btn btn-primary" onClick={() => abrir("login")}>
+            <i className="fa-solid fa-user" aria-hidden="true" /> Iniciar sesión
+          </button>
+        </nav>
+      </header>
+      <main className="welcome-hero">
+        <div className="welcome-hero-inner">
+          <div className="welcome-text">
+            <h2 className="welcome-title">
+              Todo para tu juego de tenis de mesa
+            </h2>
+            <p className="welcome-lead">
+              Maderos, gomas, mesas y accesorios de las mejores marcas, con
+              asesoría directa de un negocio familiar de Santiago.
+            </p>
+          </div>
+          <div className="welcome-table-wrap" aria-hidden="true">
+            <svg
+              className="welcome-table"
+              id="welcomeTable"
+              viewBox="0 0 540 300"
+              xmlns="http://www.w3.org/2000/svg"
+              focusable="false"
+            >
+              <rect
+                x="6"
+                y="6"
+                width="528"
+                height="288"
+                rx="6"
+                fill="#0b2f55"
+                stroke="#e8f1fa"
+                strokeWidth="5"
+              />
+              <line
+                x1="6"
+                y1="150"
+                x2="534"
+                y2="150"
+                stroke="#e8f1fa"
+                strokeWidth="2"
+                opacity=".85"
+              />
+              <rect
+                x="266"
+                y="-4"
+                width="8"
+                height="308"
+                fill="#e8f1fa"
+                opacity=".16"
+              />
+              <line
+                x1="270"
+                y1="-4"
+                x2="270"
+                y2="304"
+                stroke="#e8f1fa"
+                strokeWidth="3"
+                strokeDasharray="6 5"
+              />
+              <circle cx="270" cy="-2" r="6" fill="#dc2626" />
+              <circle cx="270" cy="302" r="6" fill="#dc2626" />
+              <path
+                id="welcomePath"
+                d="M70 232 Q125 118 200 206 Q335 56 450 164"
+                fill="none"
+                stroke="#fb923c"
+                strokeWidth="2.5"
+                strokeDasharray="3 8"
+                strokeLinecap="round"
+                opacity=".9"
+              />
+              <circle
+                cx="200"
+                cy="206"
+                r="9"
+                fill="none"
+                stroke="#fb923c"
+                strokeWidth="1.5"
+                opacity=".7"
+              />
+              <circle
+                cx="450"
+                cy="164"
+                r="9"
+                fill="none"
+                stroke="#fb923c"
+                strokeWidth="1.5"
+                opacity=".7"
+              />
+              <circle r="9" fill="#ffedd5" stroke="#fb923c" strokeWidth="2">
+                <animateMotion
+                  dur="2.4s"
+                  begin="0.4s"
+                  fill="freeze"
+                  calcMode="spline"
+                  keyTimes="0;1"
+                  keySplines="0.35 0.1 0.45 1"
+                >
+                  <mpath href="#welcomePath" />
+                </animateMotion>
+              </circle>
+            </svg>
+          </div>
+        </div>
+      </main>
+      {panel && (
+        <dialog
+          id="panel-inicio"
+          aria-label={panel === "login" ? "Acceso a ProSpin" : "Nosotros"}
+          onCancel={() => abrir(null)}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) abrir(null);
+          }}
+        >
+          <button
+            type="button"
+            aria-label="Cerrar"
+            className="btn-close"
+            onClick={() => abrir(null)}
+          />
+          {panel === "login" ? (
+            <Login onEntrar={onEntrar} />
+          ) : (
+            <section className="acceso">
+              <h2>Nosotros</h2>
+              <p>
+                Somos ProSpin, un negocio familiar de Santiago con 12 años de
+                trayectoria en el tenis de mesa.
+              </p>
+              <p>
+                Te ayudamos a elegir maderos, gomas y accesorios según tu estilo
+                de juego. También ofrecemos pegado de gomas y gestionamos
+                pedidos especiales para instituciones deportivas.
+              </p>
+            </section>
+          )}
+        </dialog>
+      )}
+    </div>
+  );
+}
+
+export function Menu({ slug, setSlug }) {
+  const [abierto, desplegar] = useState(
+    () => MENU.find((g) => g.hijos?.some((h) => h.slug === slug))?.id ?? null,
+  );
+  return (
+    <aside className="lateral-prospin">
+    <div className="lateral-contenido">
     <nav className="sidebar" aria-label="Categorías">
       <div className="sidebar-title">
         <i aria-hidden="true" className="fa-solid fa-list"></i> Menú y Catálogo
@@ -423,14 +602,33 @@ export function Menu({ slug, setSlug }) {
             {grupo.id === "todo" ? (
               <button
                 className={"sidebar-link" + (slug === null ? " active" : "")}
-                onClick={() => setSlug(null)}
+                onClick={() => {
+                  desplegar(null);
+                  setSlug(null);
+                }}
               >
                 {grupo.nombre}
               </button>
             ) : (
-              <span className="category-header">{grupo.nombre}</span>
+              <button
+                type="button"
+                className="category-header"
+                aria-expanded={abierto === grupo.id}
+                onClick={() =>
+                  desplegar(abierto === grupo.id ? null : grupo.id)
+                }
+              >
+                {grupo.nombre}
+                <i
+                  aria-hidden="true"
+                  className={
+                    "category-chevron fa-solid fa-chevron-" +
+                    (abierto === grupo.id ? "up" : "down")
+                  }
+                />
+              </button>
             )}
-            {grupo.hijos && (
+            {grupo.hijos && abierto === grupo.id && (
               <ul className="sidebar-menu ms-2">
                 {grupo.hijos.map((h) => (
                   <li key={h.slug}>
@@ -450,6 +648,14 @@ export function Menu({ slug, setSlug }) {
         ))}
       </ul>
     </nav>
+    <section className="datos-empresa" aria-label="Datos de la empresa">
+      <h2>ProSpin Tenis de Mesa</h2>
+      <p><i className="fa-solid fa-location-dot" aria-hidden="true" />Santiago, Chile</p>
+      <a href="mailto:prospin.tenismesa@gmail.com"><i className="fa-solid fa-envelope" aria-hidden="true" />prospin.tenismesa@gmail.com</a>
+      <p className="envios-prospin"><i className="fa-solid fa-truck-fast" aria-hidden="true" /><span>Enviamos a todo Chile por <strong>Blue Express</strong></span></p>
+    </section>
+    </div>
+    </aside>
   );
 }
 
