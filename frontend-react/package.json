@@ -1,0 +1,31 @@
+{
+  "name": "prospin-react",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "karma start test/karma.conf.js --single-run"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-free": "^6.4.0",
+    "bootstrap": "^5.3.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "esbuild": "^0.21.5",
+    "istanbul-lib-instrument": "^6.0.3",
+    "jasmine-core": "^5.1.0",
+    "jsdom": "^24.1.0",
+    "karma": "^6.4.3",
+    "karma-coverage": "^2.2.1",
+    "karma-esbuild": "^2.2.5",
+    "karma-jasmine": "^5.1.0",
+    "karma-jsdom-launcher": "^8.0.0",
+    "prettier": "^3.10.3",
+    "vite": "^5.4.0"
+  }
+}
